@@ -1,0 +1,132 @@
+/* האתר של הילוך ראשון (GitHub Pages). הצבעים מועתקים מ-src/theme.ts באפליקציה.
+   בלי גופנים או קבצים מבחוץ: הדפים לא פונים לשום שרת חוץ מ-Supabase (בדף הסיסמה). */
+:root {
+  --bg: #0a1020;
+  --text: #ffffff;
+  --text-muted: rgba(255, 255, 255, 0.74);
+  --text-faint: rgba(255, 255, 255, 0.55);
+  --accent: #5eead4;
+  --on-accent: #06231f;
+  --accent-soft: rgba(94, 234, 212, 0.16);
+  --accent-border: rgba(94, 234, 212, 0.4);
+  --card-from: rgba(255, 255, 255, 0.12);
+  --card-to: rgba(255, 255, 255, 0.05);
+  --card-border: rgba(255, 255, 255, 0.18);
+  --divider: rgba(255, 255, 255, 0.1);
+  --field: rgba(255, 255, 255, 0.08);
+  --field-border: rgba(255, 255, 255, 0.16);
+  --radius-card: 22px;
+  --radius-field: 18px;
+  --radius-button: 27px;
+}
+
+* { box-sizing: border-box; }
+
+html { background: var(--bg); }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--text);
+  font-family: system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  background:
+    radial-gradient(circle at 100% 0%, rgba(45, 212, 191, 0.28), transparent 40%),
+    radial-gradient(circle at 0% 45%, rgba(99, 102, 241, 0.22), transparent 40%),
+    var(--bg);
+  background-attachment: fixed;
+}
+
+main {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 48px 20px 64px;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+header.brand { display: flex; align-items: center; gap: 14px; }
+header.brand img { width: 56px; height: 56px; border-radius: 14px; }
+header.brand a { color: inherit; text-decoration: none; }
+
+h1 { margin: 0; font-size: 28px; line-height: 1.25; font-weight: 700; }
+h2 { margin: 0 0 8px; font-size: 20px; line-height: 1.35; font-weight: 700; }
+h3 { margin: 16px 0 4px; font-size: 16px; font-weight: 700; }
+p { margin: 0 0 10px; }
+ul { margin: 0 0 10px; padding-inline-start: 22px; }
+li { margin-bottom: 4px; }
+
+.lead { color: var(--text-muted); font-size: 17px; }
+.muted { color: var(--text-muted); }
+
+a { color: var(--accent); }
+a:hover { color: var(--text); }
+
+.card {
+  padding: 20px;
+  border-radius: var(--radius-card);
+  border: 1px solid var(--card-border);
+  background: linear-gradient(135deg, var(--card-from), var(--card-to));
+}
+
+nav.links { display: flex; flex-wrap: wrap; gap: 10px 18px; }
+
+footer { color: var(--text-faint); font-size: 13px; text-align: center; }
+
+/* טיוטה: מה שעוד צריך החלטה או עורך דין. יוסר לפני הפרסום. */
+.draft-banner {
+  padding: 14px 16px;
+  border-radius: var(--radius-field);
+  border: 1px dashed var(--accent);
+  background: var(--accent-soft);
+  font-weight: 700;
+}
+.todo {
+  padding: 10px 14px;
+  border-radius: 14px;
+  border: 1px dashed var(--accent-border);
+  color: var(--accent);
+  font-size: 14px;
+}
+.placeholder {
+  outline: 1px dashed var(--accent);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* טופס (דף בחירת סיסמה חדשה) */
+form { display: flex; flex-direction: column; gap: 16px; }
+.field { display: flex; flex-direction: column; gap: 8px; }
+.field label { padding: 0 4px; font-size: 13px; font-weight: 700; color: var(--text-muted); }
+.field input {
+  height: 52px;
+  padding: 0 16px;
+  border-radius: var(--radius-field);
+  border: 1px solid var(--field-border);
+  background: var(--field);
+  color: var(--text);
+  font: inherit;
+  font-size: 15px;
+}
+.field input:focus { outline: 2px solid var(--accent-border); outline-offset: 1px; }
+.hint { padding: 0 4px; font-size: 12px; color: var(--text-muted); }
+.hint.alert { color: var(--accent); }
+.error { padding: 0 4px; font-size: 13px; color: var(--accent); min-height: 0; }
+.error:empty { display: none; }
+
+button.primary {
+  height: 54px;
+  border: 0;
+  border-radius: var(--radius-button);
+  background: var(--accent);
+  color: var(--on-accent);
+  font: inherit;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+}
+button.primary:disabled { opacity: 0.6; cursor: default; }
+
+[hidden] { display: none !important; }

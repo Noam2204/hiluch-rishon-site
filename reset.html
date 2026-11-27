@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- הדף פונה רק ל-Supabase. אין סקריפטים מבחוץ, ואין שליחת טופס לשום כתובת. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src https://*.supabase.co; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<title>הילוך ראשון · בחירת סיסמה חדשה</title>
+<link rel="icon" href="icon-32.png">
+<link rel="stylesheet" href="style.css">
+<script src="reset.js" defer></script>
+</head>
+<body>
+<main>
+  <header class="brand">
+    <img src="icon-192.png" alt="" width="56" height="56">
+    <h1>הילוך ראשון</h1>
+  </header>
+
+  <noscript><p class="card">צריך להפעיל JavaScript כדי לבחור סיסמה חדשה.</p></noscript>
+
+  <!-- בחירת סיסמה: מוצג רק כשהקישור מהמייל תקין. -->
+  <section class="card" id="form-view" hidden aria-labelledby="form-title">
+    <h2 id="form-title">בחירת סיסמה חדשה</h2>
+    <p class="muted">בחר סיסמה חדשה לחשבון שלך.</p>
+    <form id="form" novalidate>
+      <div class="field">
+        <label for="password">סיסמה חדשה</label>
+        <input id="password" type="password" autocomplete="new-password" dir="ltr">
+        <span class="hint" id="password-hint">לפחות 8 תווים</span>
+      </div>
+      <div class="field">
+        <label for="confirm">אימות סיסמה חדשה</label>
+        <input id="confirm" type="password" autocomplete="new-password" dir="ltr">
+        <span class="error" id="confirm-error" role="alert"></span>
+      </div>
+      <span class="error" id="form-error" role="alert"></span>
+      <button class="primary" type="submit" id="submit">עדכן סיסמה</button>
+    </form>
+  </section>
+
+  <!-- הסיסמה עודכנה. -->
+  <section class="card" id="done-view" hidden aria-live="polite">
+    <h2>הסיסמה עודכנה.</h2>
+    <p class="muted">אפשר לחזור לאפליקציה ולהתחבר.</p>
+  </section>
+
+  <!-- קישור שפג תוקפו, שכבר נוצל או שלא תקין. -->
+  <section class="card" id="expired-view" hidden aria-live="polite">
+    <h2>הקישור פג תוקף.</h2>
+    <p class="muted">אפשר לבקש קישור חדש מהאפליקציה.</p>
+  </section>
+
+  <footer><a href="./">תמיכה</a></footer>
+</main>
+</body>
+</html>
